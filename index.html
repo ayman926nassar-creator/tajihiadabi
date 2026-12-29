@@ -70,13 +70,11 @@
             </button>
 
             <div class="flex items-center gap-2 shrink-0">
-                <!-- Teacher Login Button in Header -->
                 <button onclick="openAdminLogin()" class="h-10 sm:h-11 px-3 sm:px-4 rounded-xl bg-white/20 hover:bg-white/30 border border-white/25 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition shrink-0" title="دخول المعلم">
                     <i class="fa-solid fa-chalkboard-user text-sm sm:text-base"></i>
                     <span>دخول المعلم</span>
                 </button>
 
-                <!-- Light/Dark Mode Toggle -->
                 <button onclick="toggleTheme()" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/20 hover:bg-white/30 border border-white/25 text-white flex items-center justify-center transition shrink-0" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي / النهاري">
                     <i id="themeIcon" class="fa-solid fa-moon text-base sm:text-lg"></i>
                 </button>
@@ -87,16 +85,11 @@
     <!-- ================= MAIN CONTENT ================= -->
     <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
 
-        <!-- HOME VIEW: DIRECTLY TO UNITS & LESSONS -->
         <section id="homeView" class="space-y-8">
-            <div id="unitsContainer" class="space-y-8">
-                <!-- Populated by JS -->
-            </div>
+            <div id="unitsContainer" class="space-y-8"></div>
         </section>
 
-        <!-- QUIZ VIEW -->
         <section id="quizView" class="hidden space-y-5">
-            <!-- Top Bar -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <button onclick="goHome()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center transition shrink-0" title="العودة للدروس">
@@ -108,7 +101,6 @@
                     </div>
                 </div>
 
-                <!-- View Mode Toggle + Finish -->
                 <div class="flex flex-wrap items-center gap-2">
                     <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
                         <button id="modeSingleBtn" onclick="setViewMode('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
@@ -125,13 +117,11 @@
                 </div>
             </div>
 
-            <!-- Mistakes Only Banner -->
             <div id="mistakesBanner" class="hidden bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold flex items-center justify-between gap-3">
                 <span><i class="fa-solid fa-triangle-exclamation ml-1"></i> وضع مراجعة الأخطاء فقط</span>
                 <button onclick="retryFullLesson()" class="underline hover:no-underline">عرض جميع الأسئلة</button>
             </div>
 
-            <!-- Progress & Score Bar -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
                 <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
                     <span id="quizProgressLabel" class="text-slate-700 dark:text-slate-300">السؤال 1 من 32</span>
@@ -149,7 +139,6 @@
                 </div>
             </div>
 
-            <!-- Single Question Mode -->
             <div id="singleModeContainer" class="space-y-5">
                 <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
                     <div class="flex items-center justify-between gap-2 mb-4">
@@ -160,10 +149,8 @@
                     </div>
 
                     <h3 id="questionText" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed mb-6"></h3>
-
                     <div id="optionsContainer" class="grid grid-cols-1 gap-3"></div>
 
-                    <!-- Navigation -->
                     <div class="flex items-center justify-between gap-3 pt-6 mt-6 border-t border-slate-100 dark:border-slate-800">
                         <button id="btnPrevQ" onclick="navigateQuestion(-1)" class="px-4 sm:px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
                             <i class="fa-solid fa-chevron-right"></i>
@@ -182,7 +169,6 @@
                     </div>
                 </div>
 
-                <!-- Question Jump Grid -->
                 <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
                     <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
                         <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">الانتقال السريع بين الأسئلة</h4>
@@ -196,13 +182,9 @@
                 </div>
             </div>
 
-            <!-- List / Review All Mode -->
-            <div id="listModeContainer" class="hidden space-y-4">
-                <!-- Populated by JS -->
-            </div>
+            <div id="listModeContainer" class="hidden space-y-4"></div>
         </section>
 
-        <!-- RESULT VIEW -->
         <section id="resultView" class="hidden">
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 text-center max-w-2xl mx-auto space-y-6">
                 <div id="resultIconWrap" class="w-20 h-20 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-4xl">
@@ -248,7 +230,6 @@
 
         <!-- ================= ADMIN / TEACHER PANEL VIEW ================= -->
         <section id="adminView" class="hidden space-y-6">
-            <!-- Admin Header -->
             <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm">
@@ -271,7 +252,6 @@
                 </div>
             </div>
 
-            <!-- Add Question Form -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
                 <div class="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                     <i id="adminFormIcon" class="fa-solid fa-circle-plus text-indigo-600 dark:text-indigo-400 text-lg"></i>
@@ -336,7 +316,6 @@
                 </form>
             </div>
 
-            <!-- Manage Added Questions -->
             <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-4">
                 <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
                     <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
@@ -345,12 +324,9 @@
                     </h3>
                     <span id="adminAddedCountBadge" class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold">0 سؤال</span>
                 </div>
-                <div id="adminQuestionsList" class="space-y-3">
-                    <!-- Populated by JS -->
-                </div>
+                <div id="adminQuestionsList" class="space-y-3"></div>
             </div>
 
-            <!-- Firebase Config Helper (Collapsible) -->
             <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
                 <summary class="cursor-pointer text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2">
                     <i class="fa-solid fa-gear text-slate-400"></i>
@@ -401,7 +377,6 @@
 
     <!-- ================= SCRIPT ================= -->
     <script>
-        // =================== CURRICULUM DATA (111 QUESTIONS DISTRIBUTED BY LESSON) ===================
         const CURRICULUM = [
             {
                 id: 'unit1',
@@ -525,7 +500,6 @@
                             { text: 'من الأمور الواجب مراعاتها عند تصميم الموقع الإلكتروني، ويُفضّل أن تكون خلفية المحتوى بيضاء اللون ضمن:', options: ['تحديد الفئة المستهدفة', 'انسجام المحتوى للصفحة من حيث التنسيقات والألوان', 'اختيار اسم النطاق', 'ضغط الصور'], correct: 1 },
                             { text: 'من البرمجيات المتخصصة المستخدمة في تصميم المواقع الإلكترونية الشخصية:', options: ['Excel و PowerPoint', 'Dreamweaver و FrontPage و Web Page Maker', 'Wireshark و Packet Tracer', 'MySQL و Oracle'], correct: 1 },
                             { text: 'الخطوة الأولى في خطوات تصميم المواقع الإلكترونية الشخصية المتسلسلة هي:', options: ['إضافة المحتوى إلى الموقع', 'تصميم عناصر الموقع الرئيسية', 'دراسة وتحليل وظيفة الموقع وما يتضمنه', 'نشر الموقع على الخادم'], correct: 2 },
-                            // Distributed from Unit 2 review questions
                             { text: 'أيٌّ من الآتية يُعدّ من المواقع الساكنة؟', options: ['الشخصية', 'الاجتماعية', 'التجارية', 'الإعلامية'], correct: 0 },
                             { text: 'ما مجال نشاط الموقع http://mod.gov.ps؟', options: ['تجاري', 'تعليمي', 'حكومي', 'ربحي'], correct: 2 }
                         ]
@@ -556,7 +530,6 @@
                             { text: 'أيٌّ من التالية يُعدّ من الآثار السلبية لمواقع التواصل الاجتماعي؟', options: ['إعطاء فرصة للأفراد بطرح مواهبهم ونشرها', 'تطوير القدرات من خلال التواصل مع خبراء في مجالات مختلفة', 'الإدمان والإفراط في استخدام هذه المواقع، وعدم موثوقية بعض ما يُنشر عليها', 'التواصل بتكاليف قليلة نسبياً لا تتعدى تكلفة الاشتراك بخدمة الإنترنت'], correct: 2 },
                             { text: 'أيٌّ من الممارسات التالية تُعدّ ممارسة إيجابية وآمنة عند استخدام مواقع التواصل الاجتماعي؟', options: ['قبول أي طلب صداقة', 'انتحال الشخصية', 'التواصل مع الآخرين باسم مستعار', 'إنشاء مجموعة عمل للتواصل مع الآخرين'], correct: 3 },
                             { text: 'من الممارسات السلبية التي يجب تفاديها عند استخدام مواقع التواصل الاجتماعي:', options: ['تبادل المواد العلمية والإثرائية مع طلبة الصف', 'قبول أي طلب صداقة ونشر كل ما يخطر على البال على الصفحة الشخصية', 'إنشاء مجموعات تعليمية بإشراف المعلم', 'متابعة مستجدات الأخبار وحالة الطقس'], correct: 1 },
-                            // Distributed from Unit 2 review questions
                             { text: 'أيٌّ من الآتية يُعدّ من ميزات مواقع التواصل الاجتماعي؟', options: ['تعدّي حدود الزمان والمكان', 'التواصل بين أفراد العائلة دون الحاجة للتنقل من غرفة إلى أخرى', 'حاجتها لهواتف ذكية متطورة', 'اقتصارها على فئة الشباب'], correct: 0 },
                             { text: 'أيٌّ من الآتية تُعدّ من الممارسات غير الآمنة عند استخدام مواقع التواصل الاجتماعي؟', options: ['نشر فيديوهات تعليمية', 'نشر صور العائلة', 'مشاركة بطاقات المعايدة', 'التحقق من الأفراد قبل إقامة صداقة معهم'], correct: 1 }
                         ]
@@ -576,7 +549,6 @@
                             { text: 'من الأعمال التي يقوم بها المبرمج في العالم الافتراضي باستخدام لغات البرمجة الحديثة:', options: ['حماية الأجهزة من العبث والضياع', 'تسويق الأجبان والألبان', 'تصميم الألعاب الترفيهية والتعليمية وتطبيقات المحاسبة', 'معالجة الأصوات والصور فقط'], correct: 2 },
                             { text: 'الوظيفة التي تُعنى بعلاج مشاكل الشبكات وحماية الأجهزة والمعلومات من العبث والضياع هي:', options: ['إدخال البيانات', 'التجارة الإلكترونية', 'صيانة الحاسوب والشبكات', 'تصميم المواقع الإلكترونية'], correct: 2 },
                             { text: 'الوظيفة التي من شأنها إعادة تقييم الإنتاجية وطرق تطويرها وتحسينها والارتقاء بها إلى مستوى أفضل هي:', options: ['مستشار في الإنتاجية', 'مصمم وسائط متعددة', 'مبرمج تطبيقات', 'مدخل بيانات'], correct: 0 },
-                            // Distributed from Unit 2 review questions
                             { text: 'ما المهنة التي يمكن العمل فيها في العالم الافتراضي؟', options: ['الخياطة', 'الطبخ', 'التسويق', 'الإنتاج الحيواني'], correct: 2 },
                             { text: 'ما المهنة التي تحتاج إلى مهارة في مجال البرمجة؟', options: ['معالجة البيانات', 'تصميم صور الألعاب', 'تصميم المواقع الإلكترونية', 'أ و ج معاً'], correct: 3 }
                         ]
@@ -585,7 +557,6 @@
             }
         ];
 
-        // =================== STATE ===================
         const LETTERS = ['أ', 'ب', 'ج', 'د'];
         let currentUnit = null;
         let currentLesson = null;
@@ -594,7 +565,6 @@
         let answers = {};
         let viewMode = 'single';
 
-        // =================== THEME ===================
         function initTheme() {
             const saved = localStorage.getItem('student_platform_theme');
             if (saved === 'dark') {
@@ -611,7 +581,6 @@
                 : 'fa-solid fa-moon text-base sm:text-lg';
         }
 
-        // =================== TEXT FORMATTER (LTR SUPPORT) ===================
         function escapeHTML(str) {
             return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
         }
@@ -626,7 +595,6 @@
             return s;
         }
 
-        // =================== VIEW SWITCHING ===================
         function showView(id) {
             ['homeView', 'quizView', 'resultView', 'adminView'].forEach(v => {
                 document.getElementById(v).classList.toggle('hidden', v !== id);
@@ -639,7 +607,6 @@
             showView('homeView');
         }
 
-        // =================== HOME ===================
         function renderHome() {
             const container = document.getElementById('unitsContainer');
             container.innerHTML = CURRICULUM.map(unit => `
@@ -690,7 +657,6 @@
             `).join('');
         }
 
-        // =================== QUIZ ENGINE ===================
         function startLesson(unitId, lessonId) {
             currentUnit = CURRICULUM.find(u => u.id === unitId);
             currentLesson = currentUnit.lessons.find(l => l.id === lessonId);
@@ -926,18 +892,15 @@
             showView('resultView');
         }
 
-        // =================== INIT ===================
         initTheme();
         renderHome();
 
-        // =================== ADMIN PANEL & FULL CRUD (BASE + CLOUD QUESTIONS) ===================
         const ADMIN_PASSWORD = 'ayman2026';
-        let cloudQuestions = [];   // Newly added questions
-        let cloudOverrides = {};   // Map of baseKey -> { text, options, correct, deleted, updatedAt }
+        let cloudQuestions = [];
+        let cloudOverrides = {};
         let isAdminLoggedIn = false;
-        let editingTarget = null;  // { type: 'base'|'cloud', key: string, lessonId: string }
+        let editingTarget = null;
 
-        // Assign stable keys to every base question
         CURRICULUM.forEach(u => u.lessons.forEach(l => {
             l.baseQuestions = l.questions.map((q, idx) => ({
                 ...q,
@@ -950,7 +913,7 @@
                 const resolvedBase = [];
                 l.baseQuestions.forEach(bq => {
                     const ov = cloudOverrides[bq._baseKey];
-                    if (ov && ov.deleted) return; // Hidden/deleted by teacher
+                    if (ov && ov.deleted) return;
                     if (ov) {
                         resolvedBase.push({
                             text: ov.text ?? bq.text,
@@ -1029,15 +992,23 @@
 
         function openAdminPanel() {
             const unitSel = document.getElementById('adminUnitSelect');
+            const prevUnit = unitSel.value;
             unitSel.innerHTML = CURRICULUM.map(u => `<option value="${u.id}">${u.title}</option>`).join('');
+            if (prevUnit && CURRICULUM.some(u => u.id === prevUnit)) {
+                unitSel.value = prevUnit;
+            }
             populateAdminLessons();
             showView('adminView');
         }
 
         function populateAdminLessons() {
-            const unitId = document.getElementById('adminUnitSelect').value;
-            const unit = CURRICULUM.find(u => u.id === unitId);
+            const unitSel = document.getElementById('adminUnitSelect');
             const lessonSel = document.getElementById('adminLessonSelect');
+            const unit = CURRICULUM.find(u => u.id === unitSel.value) || CURRICULUM[0];
+            if (!unit || !Array.isArray(unit.lessons)) {
+                lessonSel.innerHTML = '';
+                return;
+            }
             lessonSel.innerHTML = unit.lessons.map(l => `<option value="${l.id}">${l.title}</option>`).join('');
             cancelEditQuestion();
             renderAdminQuestionsList();
@@ -1109,10 +1080,19 @@
             document.getElementById('addQuestionForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
         }
 
+        function resetQuestionFieldsOnly() {
+            document.getElementById('adminQText').value = '';
+            document.getElementById('adminOpt0').value = '';
+            document.getElementById('adminOpt1').value = '';
+            document.getElementById('adminOpt2').value = '';
+            document.getElementById('adminOpt3').value = '';
+            const radio0 = document.querySelector('input[name="correctOpt"][value="0"]');
+            if (radio0) radio0.checked = true;
+        }
+
         function cancelEditQuestion() {
             editingTarget = null;
-            const form = document.getElementById('addQuestionForm');
-            if (form) form.reset();
+            resetQuestionFieldsOnly();
             const title = document.getElementById('adminFormTitle');
             if (title) title.textContent = 'إضافة سؤال جديد';
             const icon = document.getElementById('adminFormIcon');
@@ -1127,6 +1107,7 @@
             e.preventDefault();
             const feedback = document.getElementById('adminSaveFeedback');
             const btn = document.getElementById('btnSaveQuestion');
+            const unitId = document.getElementById('adminUnitSelect').value;
             const lessonId = document.getElementById('adminLessonSelect').value;
             const text = document.getElementById('adminQText').value.trim();
             const options = [
@@ -1180,7 +1161,8 @@
                         feedback.className = 'text-xs font-bold text-amber-600 dark:text-amber-400';
                         feedback.textContent = 'تم الحفظ مؤقتاً (أضف إعدادات الربط السحابي للنشر لكل الطلاب).';
                     }
-                    document.getElementById('addQuestionForm').reset();
+                    resetQuestionFieldsOnly();
+                    document.getElementById('adminUnitSelect').value = unitId;
                     document.getElementById('adminLessonSelect').value = lessonId;
                 }
             } catch (err) {
@@ -1240,13 +1222,13 @@
         import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, updateDoc, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const DEFAULT_FIREBASE_CONFIG = {
-  apiKey: "AIzaSyBIDpnDv0IZFfzygTxTSnbzcUdEoBzxmAw",
-  authDomain: "tawjihiadabi-4b610.firebaseapp.com",
-  projectId: "tawjihiadabi-4b610",
-  storageBucket: "tawjihiadabi-4b610.firebasestorage.app",
-  messagingSenderId: "688268362730",
-  appId: "1:688268362730:web:67f746424d90e4d5cca893"
-};
+            apiKey: "AIzaSyBIDpnDv0IZFfzygTxTSnbzcUdEoBzxmAw",
+            authDomain: "tawjihiadabi-4b610.firebaseapp.com",
+            projectId: "tawjihiadabi-4b610",
+            storageBucket: "tawjihiadabi-4b610.firebasestorage.app",
+            messagingSenderId: "688268362730",
+            appId: "1:688268362730:web:67f746424d90e4d5cca893"
+        };
 
         const statusEl = document.getElementById('cloudStatusText');
         const setStatus = (msg, ok = true) => {
@@ -1337,3 +1319,6 @@
     </script>
 </body>
 </html>
+```[cite: 7]
+
+بعد رفع هذه النسخة إلى GitHub Pages، اختبر تغيير الوحدة في لوحة المعلم (إلى «الوحدة الثانية: العالم الافتراضي») وتأكد أن القائمة تثبت وتُحدّث الدروس فوراً.
