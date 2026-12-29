@@ -1239,7 +1239,14 @@
         import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, updateDoc, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
-        const DEFAULT_FIREBASE_CONFIG = null;
+        const DEFAULT_FIREBASE_CONFIG = {
+  apiKey: "AIzaSyBIDpnDv0IZFfzygTxTSnbzcUdEoBzxmAw",
+  authDomain: "tawjihiadabi-4b610.firebaseapp.com",
+  projectId: "tawjihiadabi-4b610",
+  storageBucket: "tawjihiadabi-4b610.firebasestorage.app",
+  messagingSenderId: "688268362730",
+  appId: "1:688268362730:web:67f746424d90e4d5cca893"
+};
 
         const statusEl = document.getElementById('cloudStatusText');
         const setStatus = (msg, ok = true) => {
