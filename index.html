@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة الطالب | تكنولوجيا الثاني عشر</title>
+
+    <!-- Google Font: Cairo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        cairo: ['Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+        }
+        .ltr-inline {
+            direction: ltr;
+            unicode-bidi: isolate;
+            display: inline-block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+            font-weight: 700;
+            padding: 0 0.35rem;
+            border-radius: 0.375rem;
+            font-size: 0.92em;
+        }
+        .card-hover {
+            transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+        }
+        .card-hover:hover {
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200">
+
+    <!-- ================= COLORFUL HEADER ================= -->
+    <header class="sticky top-0 z-40 bg-gradient-to-l from-indigo-600 via-violet-600 to-teal-500 text-white shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-3">
+            <button onclick="goHome()" class="flex items-center gap-3 text-right focus:outline-none">
+                <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/30 flex items-center justify-center shrink-0 shadow-sm">
+                    <i class="fa-solid fa-graduation-cap text-lg sm:text-xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-base sm:text-xl leading-tight tracking-tight">
+                        منصة الطالب
+                    </h1>
+                    <p class="text-[11px] sm:text-xs font-semibold text-white/90">
+                        تكنولوجيا الثاني عشر . علوم إنسانية . فلسطين 2026
+                    </p>
+                </div>
+            </button>
+
+            <div class="flex items-center gap-2 shrink-0">
+                <!-- Teacher Login Button in Header -->
+                <button onclick="openAdminLogin()" class="h-10 sm:h-11 px-3 sm:px-4 rounded-xl bg-white/20 hover:bg-white/30 border border-white/25 text-white text-xs sm:text-sm font-bold flex items-center gap-2 transition shrink-0" title="دخول المعلم">
+                    <i class="fa-solid fa-chalkboard-user text-sm sm:text-base"></i>
+                    <span>دخول المعلم</span>
+                </button>
+
+                <!-- Light/Dark Mode Toggle -->
+                <button onclick="toggleTheme()" class="w-10 h-10 sm:w-11 sm:h-11 rounded-xl bg-white/20 hover:bg-white/30 border border-white/25 text-white flex items-center justify-center transition shrink-0" title="تبديل الوضع الليلي / النهاري" aria-label="تبديل الوضع الليلي / النهاري">
+                    <i id="themeIcon" class="fa-solid fa-moon text-base sm:text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ================= MAIN CONTENT ================= -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+        <!-- HOME VIEW: DIRECTLY TO UNITS & LESSONS -->
+        <section id="homeView" class="space-y-8">
+            <div id="unitsContainer" class="space-y-8">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- QUIZ VIEW -->
+        <section id="quizView" class="hidden space-y-5">
+            <!-- Top Bar -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <button onclick="goHome()" class="w-10 h-10 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 flex items-center justify-center transition shrink-0" title="العودة للدروس">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                    <div>
+                        <p id="quizUnitName" class="text-xs font-bold text-indigo-600 dark:text-indigo-400"></p>
+                        <h2 id="quizLessonName" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white"></h2>
+                    </div>
+                </div>
+
+                <!-- View Mode Toggle + Finish -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div class="inline-flex rounded-xl bg-slate-100 dark:bg-slate-800 p-1 border border-slate-200 dark:border-slate-700">
+                        <button id="modeSingleBtn" onclick="setViewMode('single')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                            سؤال واحد في كل مرة
+                        </button>
+                        <button id="modeListBtn" onclick="setViewMode('list')" class="px-3 py-1.5 rounded-lg text-xs font-bold transition">
+                            عرض جميع الأسئلة
+                        </button>
+                    </div>
+                    <button onclick="finishQuiz()" class="px-4 py-2 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs sm:text-sm font-bold shadow-sm transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                        <span>النتيجة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mistakes Only Banner -->
+            <div id="mistakesBanner" class="hidden bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800 text-amber-900 dark:text-amber-200 rounded-2xl px-4 py-3 text-xs sm:text-sm font-bold flex items-center justify-between gap-3">
+                <span><i class="fa-solid fa-triangle-exclamation ml-1"></i> وضع مراجعة الأخطاء فقط</span>
+                <button onclick="retryFullLesson()" class="underline hover:no-underline">عرض جميع الأسئلة</button>
+            </div>
+
+            <!-- Progress & Score Bar -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm space-y-2.5">
+                <div class="flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-bold">
+                    <span id="quizProgressLabel" class="text-slate-700 dark:text-slate-300">السؤال 1 من 32</span>
+                    <div class="flex items-center gap-3">
+                        <span class="text-emerald-600 dark:text-emerald-400">
+                            <i class="fa-solid fa-check ml-1"></i>صحيح: <span id="liveCorrectCount">0</span>
+                        </span>
+                        <span class="text-rose-600 dark:text-rose-400">
+                            <i class="fa-solid fa-xmark ml-1"></i>خطأ: <span id="liveWrongCount">0</span>
+                        </span>
+                    </div>
+                </div>
+                <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div id="quizProgressBar" class="h-full bg-gradient-to-l from-indigo-500 via-violet-500 to-teal-500 rounded-full transition-all duration-300" style="width: 0%"></div>
+                </div>
+            </div>
+
+            <!-- Single Question Mode -->
+            <div id="singleModeContainer" class="space-y-5">
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm">
+                    <div class="flex items-center justify-between gap-2 mb-4">
+                        <span id="qNumberBadge" class="px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold border border-indigo-100 dark:border-indigo-900">
+                            سؤال 1
+                        </span>
+                        <span id="qStatusBadge" class="text-xs font-bold text-slate-400">اختر إجابة</span>
+                    </div>
+
+                    <h3 id="questionText" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-relaxed mb-6"></h3>
+
+                    <div id="optionsContainer" class="grid grid-cols-1 gap-3"></div>
+
+                    <!-- Navigation -->
+                    <div class="flex items-center justify-between gap-3 pt-6 mt-6 border-t border-slate-100 dark:border-slate-800">
+                        <button id="btnPrevQ" onclick="navigateQuestion(-1)" class="px-4 sm:px-5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2 disabled:opacity-40 disabled:cursor-not-allowed">
+                            <i class="fa-solid fa-chevron-right"></i>
+                            <span>السابق</span>
+                        </button>
+
+                        <button id="btnNextQ" onclick="navigateQuestion(1)" class="px-4 sm:px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">
+                            <span>التالي</span>
+                            <i class="fa-solid fa-chevron-left"></i>
+                        </button>
+
+                        <button id="btnFinishBottom" onclick="finishQuiz()" class="hidden px-4 sm:px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-flag-checkered"></i>
+                            <span>عرض النتيجة</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Jump Grid -->
+                <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <h4 class="font-extrabold text-sm text-slate-900 dark:text-white">الانتقال السريع بين الأسئلة</h4>
+                        <div class="flex items-center gap-3 text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 inline-block"></span>صحيح</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-rose-500 inline-block"></span>خطأ</span>
+                            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-full bg-slate-300 dark:bg-slate-700 inline-block"></span>لم يُجب</span>
+                        </div>
+                    </div>
+                    <div id="questionNavigatorGrid" class="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-11 gap-2"></div>
+                </div>
+            </div>
+
+            <!-- List / Review All Mode -->
+            <div id="listModeContainer" class="hidden space-y-4">
+                <!-- Populated by JS -->
+            </div>
+        </section>
+
+        <!-- RESULT VIEW -->
+        <section id="resultView" class="hidden">
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-sm p-6 sm:p-10 text-center max-w-2xl mx-auto space-y-6">
+                <div id="resultIconWrap" class="w-20 h-20 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-4xl">
+                    <i id="resultIcon" class="fa-solid fa-trophy"></i>
+                </div>
+
+                <div>
+                    <h2 id="resultHeadline" class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mb-1"></h2>
+                    <p id="resultLessonSubtitle" class="text-sm text-slate-500 dark:text-slate-400"></p>
+                </div>
+
+                <div class="grid grid-cols-3 gap-3 max-w-md mx-auto">
+                    <div class="bg-slate-50 dark:bg-slate-800 rounded-2xl p-4 border border-slate-200 dark:border-slate-700">
+                        <div class="text-xs font-bold text-slate-500 dark:text-slate-400 mb-1">النتيجة</div>
+                        <div id="resultScoreText" class="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">0 / 0</div>
+                    </div>
+                    <div class="bg-indigo-50 dark:bg-indigo-950/60 rounded-2xl p-4 border border-indigo-100 dark:border-indigo-900">
+                        <div class="text-xs font-bold text-indigo-600 dark:text-indigo-400 mb-1">النسبة</div>
+                        <div id="resultPercentText" class="text-xl sm:text-2xl font-black text-indigo-700 dark:text-indigo-300">0%</div>
+                    </div>
+                    <div class="bg-rose-50 dark:bg-rose-950/50 rounded-2xl p-4 border border-rose-100 dark:border-rose-900">
+                        <div class="text-xs font-bold text-rose-600 dark:text-rose-400 mb-1">الأخطاء</div>
+                        <div id="resultWrongText" class="text-xl sm:text-2xl font-black text-rose-600 dark:text-rose-400">0</div>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+                    <button id="btnReviewMistakes" onclick="reviewMistakesOnly()" class="px-5 py-3 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        <span>مراجعة الأخطاء فقط</span>
+                    </button>
+                    <button onclick="retryFullLesson()" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>إعادة الاختبار</span>
+                    </button>
+                    <button onclick="goHome()" class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-sm font-bold transition flex items-center gap-2">
+                        <i class="fa-solid fa-house"></i>
+                        <span>العودة للدروس</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ADMIN / TEACHER PANEL VIEW ================= -->
+        <section id="adminView" class="hidden space-y-6">
+            <!-- Admin Header -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-sm">
+                        <i class="fa-solid fa-user-shield"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">لوحة تحكم المعلم</h2>
+                        <p id="cloudStatusText" class="text-xs font-bold text-slate-500 dark:text-slate-400">جاري التحقق من الاتصال...</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="logoutAdmin()" class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-950 text-rose-700 dark:text-rose-300 text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>خروج</span>
+                    </button>
+                    <button onclick="goHome()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition flex items-center gap-1.5">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        <span>العودة للمنصة</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Add Question Form -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-5">
+                <div class="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <i id="adminFormIcon" class="fa-solid fa-circle-plus text-indigo-600 dark:text-indigo-400 text-lg"></i>
+                    <h3 id="adminFormTitle" class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">إضافة سؤال جديد</h3>
+                    <button type="button" id="btnCancelEdit" onclick="cancelEditQuestion()" class="hidden mr-auto px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold transition">
+                        إلغاء التعديل
+                    </button>
+                </div>
+
+                <form id="addQuestionForm" onsubmit="handleSaveQuestion(event)" class="space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">الوحدة</label>
+                            <select id="adminUnitSelect" onchange="populateAdminLessons()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">الدرس</label>
+                            <select id="adminLessonSelect" onchange="renderAdminQuestionsList()" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-1.5">نص السؤال</label>
+                        <textarea id="adminQText" rows="2" required placeholder="اكتب نص السؤال هنا..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3.5 py-2.5 text-sm font-semibold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <label class="block text-xs font-bold text-slate-600 dark:text-slate-300">الخيارات (حدد الدائرة بجانب الإجابة الصحيحة)</label>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/70 p-2 rounded-xl border border-slate-200 dark:border-slate-700">
+                                <input type="radio" name="correctOpt" value="0" checked class="w-4 h-4 accent-emerald-600 cursor-pointer shrink-0">
+                                <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 shrink-0">أ)</span>
+                                <input type="text" id="adminOpt0" required placeholder="الخيار الأول" class="w-full bg-transparent text-sm font-semibold text-slate-900 dark:text-white focus:outline-none">
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/70 p-2 rounded-xl border border-slate-200 dark:border-slate-700">
+                                <input type="radio" name="correctOpt" value="1" class="w-4 h-4 accent-emerald-600 cursor-pointer shrink-0">
+                                <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 shrink-0">ب)</span>
+                                <input type="text" id="adminOpt1" required placeholder="الخيار الثاني" class="w-full bg-transparent text-sm font-semibold text-slate-900 dark:text-white focus:outline-none">
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/70 p-2 rounded-xl border border-slate-200 dark:border-slate-700">
+                                <input type="radio" name="correctOpt" value="2" class="w-4 h-4 accent-emerald-600 cursor-pointer shrink-0">
+                                <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 shrink-0">ج)</span>
+                                <input type="text" id="adminOpt2" required placeholder="الخيار الثالث" class="w-full bg-transparent text-sm font-semibold text-slate-900 dark:text-white focus:outline-none">
+                            </div>
+                            <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/70 p-2 rounded-xl border border-slate-200 dark:border-slate-700">
+                                <input type="radio" name="correctOpt" value="3" class="w-4 h-4 accent-emerald-600 cursor-pointer shrink-0">
+                                <span class="text-xs font-black text-indigo-600 dark:text-indigo-400 shrink-0">د)</span>
+                                <input type="text" id="adminOpt3" required placeholder="الخيار الرابع" class="w-full bg-transparent text-sm font-semibold text-slate-900 dark:text-white focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between gap-3 pt-2">
+                        <span id="adminSaveFeedback" class="text-xs font-bold"></span>
+                        <button type="submit" id="btnSaveQuestion" class="px-6 py-2.5 rounded-xl bg-gradient-to-l from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-sm font-bold shadow-sm transition flex items-center gap-2">
+                            <i class="fa-solid fa-cloud-arrow-up"></i>
+                            <span>حفظ ونشر السؤال</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Manage Added Questions -->
+            <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 shadow-sm space-y-4">
+                <div class="flex items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
+                    <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                        <i class="fa-solid fa-list-check text-teal-600 dark:text-teal-400"></i>
+                        <span>جميع أسئلة هذا الدرس (تعديل أو حذف)</span>
+                    </h3>
+                    <span id="adminAddedCountBadge" class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-bold">0 سؤال</span>
+                </div>
+                <div id="adminQuestionsList" class="space-y-3">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Firebase Config Helper (Collapsible) -->
+            <details class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-4 shadow-sm">
+                <summary class="cursor-pointer text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-300 flex items-center gap-2">
+                    <i class="fa-solid fa-gear text-slate-400"></i>
+                    <span>إعدادات الربط السحابي (مطلوبة للنشر المباشر على GitHub Pages)</span>
+                </summary>
+                <div class="mt-4 space-y-3 text-xs text-slate-600 dark:text-slate-400">
+                    <p>لظهور أي سؤال تضيفه أو تحذفه فوراً عند جميع الطلاب على رابط GitHub Pages، الصق إعدادات JSON الخاصة بمشروع Firebase Firestore هنا ثم اضغط حفظ (أو ضعها مباشرة داخل الكود في <code>DEFAULT_FIREBASE_CONFIG</code>):</p>
+                    <textarea id="firebaseConfigInput" rows="4" dir="ltr" placeholder='{"apiKey":"...","authDomain":"...","projectId":"...","storageBucket":"...","messagingSenderId":"...","appId":"..."}' class="w-full font-mono text-xs rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 p-3 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="fbConfigFeedback" class="font-bold"></span>
+                        <button type="button" onclick="saveCustomFirebaseConfig()" class="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold transition">
+                            حفظ الإعدادات وإعادة الاتصال
+                        </button>
+                    </div>
+                </div>
+            </details>
+        </section>
+
+    </main>
+
+    <!-- ================= PASSWORD MODAL ================= -->
+    <div id="adminLoginModal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl w-full max-w-sm p-6 space-y-5">
+            <div class="text-center space-y-1">
+                <div class="w-12 h-12 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-xl mb-2">
+                    <i class="fa-solid fa-lock"></i>
+                </div>
+                <h3 class="text-lg font-black text-slate-900 dark:text-white">دخول المعلم</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">أدخل كلمة المرور لفتح لوحة إضافة وحذف الأسئلة</p>
+            </div>
+            <form onsubmit="verifyAdminPassword(event)" class="space-y-3">
+                <input id="adminPasswordInput" type="password" dir="ltr" required placeholder="كلمة المرور" class="w-full text-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-4 py-2.5 text-sm font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <p id="adminPasswordError" class="hidden text-center text-xs font-bold text-rose-600 dark:text-rose-400">كلمة المرور غير صحيحة!</p>
+                <div class="flex items-center gap-2 pt-1">
+                    <button type="submit" class="flex-1 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-bold transition">دخول</button>
+                    <button type="button" onclick="closeAdminLogin()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-sm font-bold transition">إلغاء</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-5 mt-8">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 text-center">
+            <p class="text-sm font-extrabold text-slate-700 dark:text-slate-300">م. أيمن نصار</p>
+        </div>
+    </footer>
+
+    <!-- ================= SCRIPT ================= -->
+    <script>
+        // =================== CURRICULUM DATA (111 QUESTIONS DISTRIBUTED BY LESSON) ===================
+        const CURRICULUM = [
+            {
+                id: 'unit1',
+                title: 'الوحدة الأولى: الشبكات',
+                icon: 'fa-network-wired',
+                accent: 'from-indigo-500 to-violet-600',
+                lessons: [
+                    {
+                        id: 'u1_l1',
+                        title: 'الدرس الأول: طبقة ربط البيانات',
+                        icon: 'fa-ethernet',
+                        badgeColor: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800',
+                        iconBg: 'bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400',
+                        active: true,
+                        questions: [
+                            { text: 'عدد الطبقات في نموذج (OSI) هو:', options: ['4 طبقات', '5 طبقات', '7 طبقات', '8 طبقات'], correct: 2 },
+                            { text: 'الطبقة الأولى من نموذج (OSI) هي:', options: ['الطبقة الفيزيائية', 'طبقة ربط البيانات', 'طبقة الشبكة', 'طبقة النقل'], correct: 0 },
+                            { text: 'طبقة تقوم بإنشاء البنية التحتية للوسط الناقل في الشبكات السلكية واللاسلكية:', options: ['طبقة الشبكة', 'طبقة ربط البيانات', 'طبقة الجلسة', 'الطبقة الفيزيائية'], correct: 3 },
+                            { text: 'تنسيق (شكل) البيانات في الطبقة الفيزيائية هو:', options: ['إطار (Frame)', 'بت', 'حزمة (Packet)', 'مقاطع (Segments)'], correct: 1 },
+                            { text: 'الطبقة الثانية من نموذج (OSI) هي:', options: ['الطبقة الفيزيائية', 'طبقة ربط البيانات', 'طبقة الشبكة', 'طبقة التطبيقات'], correct: 1 },
+                            { text: 'طبقة ربط البيانات تمثل الطبقة (....) من نموذج (OSI):', options: ['الأولى', 'الثالثة', 'الثانية', 'الرابعة'], correct: 2 },
+                            { text: 'نوع العنونة في طبقة ربط البيانات هو:', options: ['العنونة المنطقية (IP)', 'عنونة المنافذ (Port)', 'عنونة النطاق (DNS)', 'العنونة الفيزيائية (MAC)'], correct: 3 },
+                            { text: 'طبقة مسؤولة عن تنظيم إرسال البيانات في الشبكة المحلية (LAN):', options: ['طبقة ربط البيانات', 'طبقة الشبكة', 'الطبقة الفيزيائية', 'طبقة العرض'], correct: 0 },
+                            { text: 'تقوم طبقة ربط البيانات بتنظيم عملية الإرسال في الشبكة المحلية حتى:', options: ['تزيد سرعة الإنترنت العالمي', 'لا يحدث تصادم بين البيانات المرسلة', 'تقل تكلفة الأجهزة', 'يتم تشفير البيانات بالكامل'], correct: 1 },
+                            { text: 'تنسيق (شكل) البيانات في طبقة ربط البيانات هو:', options: ['بت', 'حزمة (Packet)', 'إطار (Frame)', 'رسالة (Message)'], correct: 2 },
+                            { text: 'من الأجهزة التي تعمل في طبقة ربط البيانات:', options: ['الموجه (Router)', 'المكرر (Repeater)', 'الخادم (Server) فقط', 'محول الشبكة (Switch) وبطاقة واجهة الشبكة (NIC)'], correct: 3 },
+                            { text: 'الجهاز المسؤول عن ربط جهاز الحاسوب مع الشبكة المحلية هو:', options: ['بطاقة واجهة الشبكة (NIC)', 'الموجه (Router)', 'الجدار الناري (Firewall)', 'القرص الصلب'], correct: 0 },
+                            { text: 'تأخذ بطاقة واجهة الشبكة العنوان الفيزيائي (MAC) من قِبل:', options: ['مزود خدمة الإنترنت (ISP)', 'الشركة المصنّعة للبطاقة', 'مستخدم الجهاز', 'نظام التشغيل عند التثبيت'], correct: 1 },
+                            { text: 'العنوان الفيزيائي (MAC) يتم إنشاؤه في:', options: ['نظام التشغيل', 'محول الشبكة (Switch)', 'بطاقة واجهة الشبكة (من المصنع)', 'الموجه (Router)'], correct: 2 },
+                            { text: 'عدد الخانات الثنائية للعنوان الفيزيائي (MAC) هو:', options: ['32 بت', '64 بت', '128 بت', '48 بت'], correct: 3 },
+                            { text: 'يتم تمثيل العنوان الفيزيائي (MAC) في نظم التشغيل بنظام العد:', options: ['السادس عشري (Hexadecimal)', 'الثنائي', 'العشري', 'الثماني'], correct: 0 },
+                            { text: 'يُمثَّل العنوان الفيزيائي (MAC) في نظام التشغيل بـ (....) خانة سادس عشرية:', options: ['6 خانات', '12 خانة', '8 خانات', '16 خانة'], correct: 1 },
+                            { text: 'عدد العناوين الفيزيائية (MAC) الممكنة هو:', options: ['2^12', '2^32', '2^48', '16^48'], correct: 2 },
+                            { text: 'أي مما يلي يُعد عنواناً فيزيائياً (MAC) صحيحاً؟', options: ['00:1A:2B:3C:4D:5G', '00:1A:2B:3C:4D', '192.168.1.1', '00:1A:2B:3C:4D:5F'], correct: 3 },
+                            { text: 'جميع ما يلي عناوين فيزيائية (MAC) صحيحة ما عدا:', options: ['00:1H:22:33:44:55', 'A1:B2:C3:D4:E5:F6', '12:34:56:78:90:AB', '00-14-22-01-23-45'], correct: 0 },
+                            { text: 'جهاز يربط مجموعة الأجهزة في الشبكة المحلية ويعمل كنقطة مركزية:', options: ['بطاقة واجهة الشبكة (NIC)', 'محول الشبكة (Switch)', 'الموجه (Router)', 'المودم (Modem)'], correct: 1 },
+                            { text: 'ترتبط الأجهزة بمحول الشبكة (Switch) بمخطط من نوع:', options: ['خطي (Bus)', 'حلقي (Ring)', 'نجمي (Star)', 'شبكي (Mesh)'], correct: 2 },
+                            { text: 'الجهاز المسؤول عن تنظيم إرسال البيانات داخل الشبكة المحلية هو:', options: ['الموجه (Router)', 'مزود الخدمة', 'البوابة الافتراضية', 'محول الشبكة (Switch)'], correct: 3 },
+                            { text: 'يعتمد محول الشبكة (Switch) على العنوان (....) في تحويل الإطار داخل الشبكة المحلية نحو الهدف الصحيح:', options: ['MAC الهدف', 'IP الهدف', 'MAC المصدر', 'IP المصدر'], correct: 0 },
+                            { text: 'الحقل الموجود في ذيل الإطار هو:', options: ['عنوان المصدر', 'FCS', 'عنوان الهدف', 'البيانات'], correct: 1 },
+                            { text: 'العنوان الذي يُعتمد عليه في تحويل الإطار داخل حدود الشبكة المحلية هو:', options: ['IP', 'عنوان البوابة', 'MAC', 'اسم النطاق (URL)'], correct: 2 },
+                            { text: 'من مكونات الإطار جميع ما يلي ما عدا:', options: ['MAC المصدر وMAC الهدف', 'البيانات', 'FCS', 'IP في ذيل الإطار'], correct: 3 },
+                            { text: 'الحقل الذي يوجد في رأس الإطار هو:', options: ['MAC المصدر', 'MAC الهدف', 'IP المصدر', 'IP الهدف'], correct: 1 },
+                            { text: 'حقل يقوم بفحص الإطار والتأكد من صلاحيته وخلوّه من الأخطاء هو:', options: ['حقل البيانات', 'حقل عنوان المصدر', 'حقل نوع البروتوكول', 'FCS'], correct: 3 },
+                            { text: 'إذا وجد المحول (Switch) أخطاءً عند فحص الإطار فإنه يقوم بـ:', options: ['التخلص منه', 'إرجاعه للمصدر', 'معالجة الأخطاء', 'إرساله للهدف لمعالجته'], correct: 0 },
+                            { text: 'جدول العناوين داخل المحول (MAC Table) يحتوي على:', options: ['عناوين IP وأسماء المواقع', 'MAC لكل جهاز ورقم المنفذ المتصل به', 'كلمات مرور الأجهزة', 'عناوين المحولات الأخرى فقط'], correct: 1 },
+                            { text: 'يعتمد المحول في تكوين جدول العناوين بداخله على قراءته لعنوان (....) من الإطار عندما يرسل الجهاز المتصل لأول مرة:', options: ['MAC الهدف', 'IP المصدر', 'MAC المصدر', 'IP الهدف'], correct: 2 }
+                        ]
+                    },
+                    {
+                        id: 'u1_l2',
+                        title: 'الدرس الثاني: طبقة الشبكة',
+                        icon: 'fa-route',
+                        badgeColor: 'bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800',
+                        iconBg: 'bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400',
+                        active: true,
+                        questions: [
+                            { text: 'الطبقة الثالثة في نموذج (OSI) هي:', options: ['الطبقة الفيزيائية', 'طبقة ربط البيانات', 'طبقة الشبكة', 'طبقة النقل'], correct: 2 },
+                            { text: 'طبقة مسؤولة عن توجيه حزم البيانات بين شبكات مختلفة:', options: ['طبقة الشبكة', 'طبقة ربط البيانات', 'الطبقة الفيزيائية', 'طبقة الجلسة'], correct: 0 },
+                            { text: 'الجهاز الذي يقوم بتوجيه حزم البيانات بين شبكات مختلفة عبر أقصر طريق هو:', options: ['محول الشبكة (Switch)', 'الموجه (Router)', 'بطاقة واجهة الشبكة (NIC)', 'المكرر (Repeater)'], correct: 1 },
+                            { text: 'طبقة الشبكة ترتيبها (....) في نموذج (OSI):', options: ['الأولى', 'الثانية', 'الرابعة', 'الثالثة'], correct: 3 },
+                            { text: 'نوع العنونة في طبقة الشبكة هو:', options: ['العنونة الفيزيائية (MAC)', 'العنونة المنطقية (IP)', 'عنونة المنافذ (Port)', 'عنونة النطاق (DNS)'], correct: 1 },
+                            { text: 'تنسيق (شكل) البيانات في طبقة الشبكة هو:', options: ['بت', 'إطار (Frame)', 'حزمة (Packet)', 'مقطع (Segment)'], correct: 2 },
+                            { text: 'يعتمد الموجه (Router) على عنوان (....) في توجيه الرسالة نحو الهدف:', options: ['MAC المصدر', 'MAC الهدف', 'IP المصدر', 'IP الهدف'], correct: 3 },
+                            { text: 'عدد الخانات الثنائية للعنوان المنطقي (IPv4) هو:', options: ['32 بت', '48 بت', '64 بت', '128 بت'], correct: 0 },
+                            { text: 'عدد العناوين المنطقية الممكنة في النسخة (IPv4) هو:', options: ['2^16', '2^32', '2^48', '2^128'], correct: 1 },
+                            { text: 'عدد الخانات الثنائية للعنوان المنطقي في النسخة السادسة (IPv6) هو:', options: ['32 بت', '48 بت', '128 بت', '256 بت'], correct: 2 },
+                            { text: 'عدد العناوين المنطقية الممكنة في الإصدار (IPv6) هو:', options: ['2^32', '2^48', '2^64', '2^128'], correct: 3 },
+                            { text: 'يُمثَّل العنوان المنطقي (IPv4) في نظم التشغيل بنظام العد:', options: ['العشري', 'الثنائي', 'الثماني', 'السادس عشري'], correct: 0 },
+                            { text: 'جميع ما يلي عناوين منطقية (IPv4) صحيحة ما عدا:', options: ['192.168.1.1', '192.168.300.5', '10.0.0.1', '172.16.254.1'], correct: 1 },
+                            { text: 'يتكون العنوان (IP) من جزأين هما:', options: ['MAC المصدر وMAC الهدف', 'رقم المنفذ وعنوان الجهاز', 'عنوان الشبكة وعنوان الجهاز', 'قناع الشبكة والبوابة الافتراضية'], correct: 2 },
+                            { text: 'العنوان الذي نستطيع من خلاله تحديد الجزء الخاص بعنوان الشبكة وكذلك جزء عنوان الجهاز على الشبكة هو:', options: ['MAC', 'البوابة الافتراضية', 'خادم الأسماء (DNS)', 'قناع الشبكة (Subnet Mask)'], correct: 3 },
+                            { text: 'جميع ما يلي صور صحيحة لقناع الشبكة (Subnet Mask) ما عدا:', options: ['255.0.255.0', '255.0.0.0', '255.255.0.0', '255.255.255.0'], correct: 0 },
+                            { text: 'عدد الأجهزة (العناوين) الممكنة في شبكة قناعها 255.255.0.0 هو:', options: ['2^8', '2^16', '2^24', '2^32'], correct: 1 },
+                            { text: 'عدد العناوين الممكنة في شبكة قناعها 255.255.255.0 هو:', options: ['2^16', '2^24', '2^8', '2^4'], correct: 2 },
+                            { text: 'عدد العناوين الممكنة في شبكة قناعها 255.0.0.0 هو:', options: ['2^8', '2^16', '2^32', '2^24'], correct: 3 },
+                            { text: 'العنوان المنطقي (IP) يتم تمثيله بنظام العد العشري في (....) خانات (مقاطع):', options: ['خانتين', '4 خانات', '6 خانات', '8 خانات'], correct: 1 },
+                            { text: 'يتم تمثيل العنوان (IP) بنظام العد:', options: ['الثنائي', 'الثماني', 'العشري', 'السادس عشري'], correct: 2 },
+                            { text: 'إذا كان عنوان لجهاز هو 192.168.5.2 في شبكة قناعها 255.255.255.0، فإن عنوان الشبكة هو:', options: ['192.168.5.2', '192.168', '192.168.5', '255.255.255.0'], correct: 2 },
+                            { text: 'شبكة قناعها 255.255.0.0 وعليها جهاز عنوانه IP هو 192.100.6.5، فإن عنوان الجهاز على هذه الشبكة هو:', options: ['6.5', '192.100', '192.100.6', '255.255.6.5'], correct: 0 },
+                            { text: 'أي قناع هو الأنسب لشبكة تحتوي 270 جهازاً؟', options: ['255.255.255.0', '255.255.0.0', '255.0.0.0', '255.255.255.128'], correct: 1 },
+                            { text: 'أي قناع هو الأنسب لشبكة عليها 200 جهاز؟', options: ['255.0.0.0', '255.255.0.0', '255.255.255.0', '255.255.255.252'], correct: 2 },
+                            { text: 'جميع الأجهزة في الشبكة الواحدة تشترك في عنوان (....) وتختلف في عنوان (....):', options: ['الجهاز – الشبكة', 'MAC – IP', 'IP – MAC', 'الشبكة – الجهاز'], correct: 3 },
+                            { text: 'العنوان (....) لا يتغير على الجهاز بتغيّر الشبكة:', options: ['IP', 'MAC', 'قناع الشبكة', 'البوابة الافتراضية'], correct: 1 },
+                            { text: 'جهاز عنوانه 100.10.10.5 على شبكة قناعها 255.255.255.0، أي مما يلي عنوان لجهاز آخر ينتمي لنفس الشبكة؟', options: ['100.10.11.5', '100.10.10.25', '100.20.10.5', '192.168.10.5'], correct: 1 }
+                        ]
+                    }
+                ]
+            },
+            {
+                id: 'unit2',
+                title: 'الوحدة الثانية: العالم الافتراضي',
+                icon: 'fa-globe',
+                accent: 'from-teal-500 to-cyan-600',
+                lessons: [
+                    {
+                        id: 'u2_l1',
+                        title: 'الدرس الأول: المواقع الإلكترونية',
+                        icon: 'fa-window-maximize',
+                        badgeColor: 'bg-sky-50 dark:bg-sky-950/60 text-sky-700 dark:text-sky-300 border-sky-200 dark:border-sky-800',
+                        iconBg: 'bg-sky-50 dark:bg-sky-950 text-sky-600 dark:text-sky-400',
+                        active: true,
+                        questions: [
+                            { text: 'ما عنوان أول موقع إلكتروني أُطلق على الشبكة العنكبوتية؟', options: ['cern.org', 'info.cern.ch', 'web.cern.ch', 'www.info.ch'], correct: 1 },
+                            { text: 'أدّى تأسيس وتصميم المواقع الإلكترونية إلى ظهور نوعين من المهن انطلاقاً من مرحلة الدراسة والتحليل ثم التصميم حتى نشر الموقع، وهما:', options: ['الشبكات والحماية', 'تحليل النظم، والبرمجة', 'قواعد البيانات، والذكاء الاصطناعي', 'التسويق الرقمي، وإدارة المحتوى'], correct: 1 },
+                            { text: 'العنصر المسؤول عن توفير الخدمات المختلفة مثل تخزين معلومات وصفحات الإنترنت في هيكلية شبكة الإنترنت هو:', options: ['أجهزة الزبائن (Clients)', 'أجهزة الخوادم (Servers)', 'المتصفحات (Browsers)', 'الموجهات (Routers)'], correct: 1 },
+                            { text: 'الأجهزة التي يستخدمها الأفراد للوصول إلى مواقع الشبكة لتصفح أو تحميل الصفحات هي:', options: ['الخوادم (Servers)', 'الزبائن (Clients)', 'المزودات المحلية', 'الجدران النارية'], correct: 1 },
+                            { text: 'مواقع الإنترنت (Websites) هي مجموعة من الصفحات المتصلة معاً عبر:', options: ['بروتوكولات التوجيه', 'وصلات تشعّبية (Hyperlinks)', 'عناوين MAC', 'طبقات ربط البيانات'], correct: 1 },
+                            { text: 'يُطلق على العنوان الخاص بالموقع الإلكتروني الذي يحدد مكانه على الشبكة:', options: ['HTTP', 'DNS', 'URL', 'HTML'], correct: 2 },
+                            { text: 'عند تصفح الموقع الإلكتروني http://www.paltrade.com، فإن هذا الموقع يُصنَّف ضمن المواقع:', options: ['التعليمية', 'التجارية', 'الحكومية', 'المنظمات'], correct: 1 },
+                            { text: 'أيٌّ من أنواع المواقع التالية يعبّر عنه العنوان الإلكتروني http://www.unicef.org؟', options: ['مواقع المنظمات', 'المواقع التجارية', 'مواقع الشبكات', 'المواقع التعليمية'], correct: 0 },
+                            { text: 'بالاعتماد على الملحق في العنوان http://www.paltel.net، فإن نشاط هذا الموقع هو:', options: ['موقع حكومي', 'موقع تعليمي', 'موقع شبكات', 'موقع منظمة'], correct: 2 },
+                            { text: 'يُشير العنوان الإلكتروني http://www.mohe.gov.ps إلى موقع:', options: ['تجاري فلسطيني', 'شبكات فلسطيني', 'حكومي فلسطيني', 'منظمة فلسطينية'], correct: 2 },
+                            { text: 'إذا كان عنوان الموقع الإلكتروني http://www.birzeit.edu.ps، فإن الملحق edu يدل على أن الموقع:', options: ['تجاري', 'حكومي', 'إعلامي', 'تعليمي'], correct: 3 },
+                            { text: 'في العنوان http://www.Pcdc.Edu.ps، الجزء الذي يُطلق عليه «اسم المجال» (Domain) هو:', options: ['Pcdc فقط', 'Edu.ps فقط', 'Pcdc.Edu.ps', 'http://www'], correct: 2 },
+                            { text: 'ما وظيفة خادم DNS عند تصفح موقع إلكتروني؟', options: ['نقل الصفحة الرئيسية ومحتوياتها من الخادم إلى الزبون', 'تحويل العنوان المدخل إلى عنوان رقمي يمثل رقم الخادم', 'تخزين صفحات الموقع مؤقتاً على القرص الصلب', 'إنشاء الوصلات التشعبية داخل الصفحة'], correct: 1 },
+                            { text: 'الخدمة التي تقوم بتحويل عنوان الموقع النصي إلى رقم الخادم المطلوب الاتصال به على الشبكة هي:', options: ['HTTP', 'URL', 'DNS', 'TCP/IP'], correct: 2 },
+                            { text: 'البروتوكول المسؤول عن نقل الصفحة الرئيسية للموقع بكل محتوياتها من الخادم إلى الزبون بعد حدوث الاتصال هو:', options: ['DNS', 'HTTP', 'FTP', 'SMTP'], correct: 1 },
+                            { text: 'المواقع الإلكترونية التي لا يمكن التعديل عليها إلا من قِبل مصممها، مثل المواقع التعريفية والشخصية، هي:', options: ['المواقع التفاعلية (Dynamic)', 'المواقع الساكنة (Static)', 'مواقع إدارة المحتوى', 'المواقع السحابية'], correct: 1 },
+                            { text: 'النظام الخاص بإدارة محتوى المواقع التفاعلية من خلال لغات البرمجة المختلفة يُطلق عليه:', options: ['DNS', 'نظام إدارة المحتوى (CMS)', 'URL', 'TCP/IP'], correct: 1 },
+                            { text: 'من الأمور الواجب مراعاتها عند تصميم الموقع الإلكتروني، ويُفضّل أن تكون خلفية المحتوى بيضاء اللون ضمن:', options: ['تحديد الفئة المستهدفة', 'انسجام المحتوى للصفحة من حيث التنسيقات والألوان', 'اختيار اسم النطاق', 'ضغط الصور'], correct: 1 },
+                            { text: 'من البرمجيات المتخصصة المستخدمة في تصميم المواقع الإلكترونية الشخصية:', options: ['Excel و PowerPoint', 'Dreamweaver و FrontPage و Web Page Maker', 'Wireshark و Packet Tracer', 'MySQL و Oracle'], correct: 1 },
+                            { text: 'الخطوة الأولى في خطوات تصميم المواقع الإلكترونية الشخصية المتسلسلة هي:', options: ['إضافة المحتوى إلى الموقع', 'تصميم عناصر الموقع الرئيسية', 'دراسة وتحليل وظيفة الموقع وما يتضمنه', 'نشر الموقع على الخادم'], correct: 2 },
+                            // Distributed from Unit 2 review questions
+                            { text: 'أيٌّ من الآتية يُعدّ من المواقع الساكنة؟', options: ['الشخصية', 'الاجتماعية', 'التجارية', 'الإعلامية'], correct: 0 },
+                            { text: 'ما مجال نشاط الموقع http://mod.gov.ps؟', options: ['تجاري', 'تعليمي', 'حكومي', 'ربحي'], correct: 2 }
+                        ]
+                    },
+                    {
+                        id: 'u2_l2',
+                        title: 'الدرس الثاني: مواقع التواصل الاجتماعي',
+                        icon: 'fa-share-nodes',
+                        badgeColor: 'bg-violet-50 dark:bg-violet-950/60 text-violet-700 dark:text-violet-300 border-violet-200 dark:border-violet-800',
+                        iconBg: 'bg-violet-50 dark:bg-violet-950 text-violet-600 dark:text-violet-400',
+                        active: true,
+                        questions: [
+                            { text: 'تُعدّ من أكثر المواقع الإلكترونية استخداماً، حيث تُعتبر من أسهل طرق التواصل وأقلها تكلفة:', options: ['المواقع الحكومية', 'المواقع الإخبارية', 'مواقع التواصل الاجتماعي', 'المواقع التعليمية'], correct: 2 },
+                            { text: 'ما اسم أول موقع انطلقت به فكرة مواقع التواصل الاجتماعي عام 1995م، وكان بمثابة حلقة وصل بين طلاب المدارس الأمريكية؟', options: ['Facebook', 'Twitter', 'Classmates.com', 'LinkedIn'], correct: 2 },
+                            { text: 'في أي عام أُنشئ موقع فيسبوك (Facebook) على يد مارك زوكربيرغ وزملائه في جامعة هارفرد؟', options: ['1995م', '2000م', '2004م', '2006م'], correct: 2 },
+                            { text: 'من مؤسس موقع فيسبوك (Facebook) الذي أنشأه عام 2004 مع عدد من زملائه الطلبة في جامعة هارفرد؟', options: ['مارك زوكربيرغ', 'جاك دروسي', 'بيل غيتس', 'ستيف جوبز'], correct: 0 },
+                            { text: 'يُطلق على ما ينشره المستخدمون على موقع فيسبوك (Facebook) اسم:', options: ['المنشورات', 'التغريدات', 'المقالات الصحفية', 'الملفات الصوتية'], correct: 0 },
+                            { text: 'في أي عام تم إنشاء موقع تويتر (Twitter) على يد جاك دروسي مع بعض أصدقائه؟', options: ['1995م', '2004م', '2006م', '2010م'], correct: 2 },
+                            { text: 'الموقع الذي أُنشئ عام 2006 من قِبل جاك دروسي مع بعض أصدقائه، ويُمكّن روّاده من نشر أفكارهم عبر ما يُسمى بالتغريدات، هو:', options: ['فيسبوك (Facebook)', 'تويتر (Twitter)', 'يوتيوب (YouTube)', 'لينكدإن (LinkedIn)'], correct: 1 },
+                            { text: 'يُطلق على ما ينشره روّاد موقع تويتر (Twitter) من أفكار اسم:', options: ['منشورات', 'تغريدات', 'مقاطع فيديو', 'سير ذاتية'], correct: 1 },
+                            { text: 'موقع التواصل الاجتماعي المتخصص في عرض مقاطع الفيديو ومشاركتها ومشاهدتها، ويمتاز بحقوق نشر دقيقة لا تسمح بنشر مقاطع لها حقوق محفوظة دون موافقة صاحبها، هو:', options: ['لينكدإن (LinkedIn)', 'تويتر (Twitter)', 'يوتيوب (YouTube)', 'فيسبوك (Facebook)'], correct: 2 },
+                            { text: 'يُعدّ من الشبكات الاجتماعية المهنية المتخصصة التي تُسهم في إظهار مهارات الفرد وقدراته وتبادل الخبرات:', options: ['تويتر (Twitter)', 'يوتيوب (YouTube)', 'لينكدإن (LinkedIn)', 'إنستغرام (Instagram)'], correct: 2 },
+                            { text: 'أيٌّ من التالية يُعدّ من ميزات مواقع التواصل الاجتماعي؟', options: ['اقتصارها على المراسلات الفورية المتزامنة فقط', 'تقييد التواصل بحدود اللغة والثقافة والمكان', 'تخطّي القيود والحدود المتمثلة باللغة، والثقافة، والمكان، والزمان', 'منع المستخدمين ذوي الاهتمامات المشتركة من إنشاء مجموعات خاصة'], correct: 2 },
+                            { text: 'من استخدامات مواقع التواصل الاجتماعي في مجال التواصل الحكومي:', options: ['حصر استخدامها في الترفيه والمحادثات الفردية فقط', 'منع الجمهور من إبداء آرائهم حول الخدمات', 'تواصل الدوائر الحكومية مع الجمهور بهدف تطوير الخدمات الحكومية والاستفادة من التغذية الراجعة المباشرة', 'استبدال البرامج المتلفزة بشكل كامل'], correct: 2 },
+                            { text: 'أيٌّ من المجالات التالية أصبحت فيه مواقع التواصل الاجتماعي أداة قوية لتطوير المعاملات وتنمية الاقتصاد من خلال الدعايات والإعلانات والتسويق؟', options: ['المجال الاجتماعي', 'المجال التعليمي', 'المجال التجاري', 'المجال الإعلامي'], correct: 2 },
+                            { text: 'دور مواقع التواصل الاجتماعي في نشر الأخبار والأحداث بسرعة قصوى وبكل سهولة يُصنَّف ضمن:', options: ['المجال التجاري', 'المجال الإعلامي', 'المجال التعليمي', 'المجال الاجتماعي'], correct: 1 },
+                            { text: 'تُعدّ من الآثار الإيجابية لمواقع التواصل الاجتماعي:', options: ['ضعف العلاقات الاجتماعية الواقعية', 'عدم موثوقية بعض ما يُنشر عليها', 'جعلت العالم قرية صغيرة وساعدت في إنجاز الأعمال بسرعة أكبر دون ضرورة التواجد في المكان والزمان ذاته', 'انتحال البعض لشخصيات وهمية'], correct: 2 },
+                            { text: 'أيٌّ من التالية يُعدّ من الآثار السلبية لمواقع التواصل الاجتماعي؟', options: ['إعطاء فرصة للأفراد بطرح مواهبهم ونشرها', 'تطوير القدرات من خلال التواصل مع خبراء في مجالات مختلفة', 'الإدمان والإفراط في استخدام هذه المواقع، وعدم موثوقية بعض ما يُنشر عليها', 'التواصل بتكاليف قليلة نسبياً لا تتعدى تكلفة الاشتراك بخدمة الإنترنت'], correct: 2 },
+                            { text: 'أيٌّ من الممارسات التالية تُعدّ ممارسة إيجابية وآمنة عند استخدام مواقع التواصل الاجتماعي؟', options: ['قبول أي طلب صداقة', 'انتحال الشخصية', 'التواصل مع الآخرين باسم مستعار', 'إنشاء مجموعة عمل للتواصل مع الآخرين'], correct: 3 },
+                            { text: 'من الممارسات السلبية التي يجب تفاديها عند استخدام مواقع التواصل الاجتماعي:', options: ['تبادل المواد العلمية والإثرائية مع طلبة الصف', 'قبول أي طلب صداقة ونشر كل ما يخطر على البال على الصفحة الشخصية', 'إنشاء مجموعات تعليمية بإشراف المعلم', 'متابعة مستجدات الأخبار وحالة الطقس'], correct: 1 },
+                            // Distributed from Unit 2 review questions
+                            { text: 'أيٌّ من الآتية يُعدّ من ميزات مواقع التواصل الاجتماعي؟', options: ['تعدّي حدود الزمان والمكان', 'التواصل بين أفراد العائلة دون الحاجة للتنقل من غرفة إلى أخرى', 'حاجتها لهواتف ذكية متطورة', 'اقتصارها على فئة الشباب'], correct: 0 },
+                            { text: 'أيٌّ من الآتية تُعدّ من الممارسات غير الآمنة عند استخدام مواقع التواصل الاجتماعي؟', options: ['نشر فيديوهات تعليمية', 'نشر صور العائلة', 'مشاركة بطاقات المعايدة', 'التحقق من الأفراد قبل إقامة صداقة معهم'], correct: 1 }
+                        ]
+                    },
+                    {
+                        id: 'u2_l3',
+                        title: 'الدرس الثالث: المهن المستقبلية في العالم الافتراضي',
+                        icon: 'fa-briefcase',
+                        badgeColor: 'bg-cyan-50 dark:bg-cyan-950/60 text-cyan-700 dark:text-cyan-300 border-cyan-200 dark:border-cyan-800',
+                        iconBg: 'bg-cyan-50 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400',
+                        active: true,
+                        questions: [
+                            { text: 'المهنة التي تعتمد على استيراد بضاعة مناسبة لرأس المال أو تسويق منتجات بيتية عبر مواقع التواصل الاجتماعي هي:', options: ['تصميم الوسائط المتعددة', 'التجارة الإلكترونية', 'إدخال البيانات', 'مستشار في الإنتاجية'], correct: 1 },
+                            { text: 'تحتاج مهنة تصميم المواقع الإلكترونية إلى امتلاك لغات برمجة المواقع، إضافة إلى مهارات في:', options: ['التصميم والإنتاج', 'الصيانة وحماية الشبكات', 'التصنيع الغذائي البيتي', 'المحاسبة والتدقيق'], correct: 0 },
+                            { text: 'المهنة التي تهدف إلى إنتاج جميع أنواع الصور والفيديوهات والأصوات ومعالجتها باستخدام برمجيات متطورة هي:', options: ['البرمجة', 'تصميم الوسائط المتعددة', 'صيانة الحاسوب والشبكات', 'التجارة الإلكترونية'], correct: 1 },
+                            { text: 'يمكن ممارسة مهنة إدخال البيانات بالاتفاق مع المؤسسات والشركات والعمل فيها عبر المراسلة، وتعتمد أساساً على:', options: ['بناء الألعاب الترفيهية', 'إدارة الحملات الإعلانية', 'سرعة إدخال البيانات والتعامل مع برامج الإدخال المختلفة', 'تقييم الإنتاجية العامة'], correct: 2 },
+                            { text: 'من الأعمال التي يقوم بها المبرمج في العالم الافتراضي باستخدام لغات البرمجة الحديثة:', options: ['حماية الأجهزة من العبث والضياع', 'تسويق الأجبان والألبان', 'تصميم الألعاب الترفيهية والتعليمية وتطبيقات المحاسبة', 'معالجة الأصوات والصور فقط'], correct: 2 },
+                            { text: 'الوظيفة التي تُعنى بعلاج مشاكل الشبكات وحماية الأجهزة والمعلومات من العبث والضياع هي:', options: ['إدخال البيانات', 'التجارة الإلكترونية', 'صيانة الحاسوب والشبكات', 'تصميم المواقع الإلكترونية'], correct: 2 },
+                            { text: 'الوظيفة التي من شأنها إعادة تقييم الإنتاجية وطرق تطويرها وتحسينها والارتقاء بها إلى مستوى أفضل هي:', options: ['مستشار في الإنتاجية', 'مصمم وسائط متعددة', 'مبرمج تطبيقات', 'مدخل بيانات'], correct: 0 },
+                            // Distributed from Unit 2 review questions
+                            { text: 'ما المهنة التي يمكن العمل فيها في العالم الافتراضي؟', options: ['الخياطة', 'الطبخ', 'التسويق', 'الإنتاج الحيواني'], correct: 2 },
+                            { text: 'ما المهنة التي تحتاج إلى مهارة في مجال البرمجة؟', options: ['معالجة البيانات', 'تصميم صور الألعاب', 'تصميم المواقع الإلكترونية', 'أ و ج معاً'], correct: 3 }
+                        ]
+                    }
+                ]
+            }
+        ];
+
+        // =================== STATE ===================
+        const LETTERS = ['أ', 'ب', 'ج', 'د'];
+        let currentUnit = null;
+        let currentLesson = null;
+        let activeIndices = [];
+        let currentPos = 0;
+        let answers = {};
+        let viewMode = 'single';
+
+        // =================== THEME ===================
+        function initTheme() {
+            const saved = localStorage.getItem('student_platform_theme');
+            if (saved === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.getElementById('themeIcon').className = 'fa-solid fa-sun text-base sm:text-lg';
+            }
+        }
+
+        function toggleTheme() {
+            const isDark = document.documentElement.classList.toggle('dark');
+            localStorage.setItem('student_platform_theme', isDark ? 'dark' : 'light');
+            document.getElementById('themeIcon').className = isDark
+                ? 'fa-solid fa-sun text-base sm:text-lg'
+                : 'fa-solid fa-moon text-base sm:text-lg';
+        }
+
+        // =================== TEXT FORMATTER (LTR SUPPORT) ===================
+        function escapeHTML(str) {
+            return String(str).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+        }
+
+        function formatText(raw) {
+            let s = escapeHTML(raw);
+            s = s.replace(/(https?:\/\/[^\s،]+)/g, '<span dir="ltr" class="ltr-inline bg-slate-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300">$1</span>');
+            s = s.replace(/\b(\d+)\^(\d+)\b/g, '<span dir="ltr" class="ltr-inline bg-slate-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300">$1<sup>$2</sup></span>');
+            s = s.replace(/\b([0-9A-Fa-f]{2}(?::|-)){4,5}[0-9A-Za-z]{2}\b/g, '<span dir="ltr" class="ltr-inline bg-slate-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300">$&</span>');
+            s = s.replace(/\b\d{1,3}(?:\.\d{1,3}){1,3}\b/g, '<span dir="ltr" class="ltr-inline bg-slate-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300">$&</span>');
+            s = s.replace(/\b(IPv4|IPv6|MAC Table|Subnet Mask|TCP\/IP|MAC|IP|FCS|OSI|LAN|NIC|ISP|DNS|URL|HTTP|FTP|SMTP|HTML|CMS|Switch|Router|Frame|Packet|Segment|Segments|Repeater|Firewall|Server|Servers|Client|Clients|Browser|Browsers|Hyperlinks|Websites|Static|Dynamic|Domain|Modem|Message|Bus|Ring|Star|Mesh|Port|Hexadecimal|info\.cern\.ch|cern\.org|web\.cern\.ch|www\.info\.ch|Pcdc\.Edu\.ps|Edu\.ps|Pcdc|Classmates\.com|Facebook|Twitter|YouTube|LinkedIn|Instagram|Dreamweaver|FrontPage|Web Page Maker|Excel|PowerPoint|Wireshark|Packet Tracer|MySQL|Oracle)\b/g, '<span dir="ltr" class="ltr-inline bg-slate-100 dark:bg-slate-800 text-indigo-700 dark:text-indigo-300">$1</span>');
+            return s;
+        }
+
+        // =================== VIEW SWITCHING ===================
+        function showView(id) {
+            ['homeView', 'quizView', 'resultView', 'adminView'].forEach(v => {
+                document.getElementById(v).classList.toggle('hidden', v !== id);
+            });
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            renderHome();
+            showView('homeView');
+        }
+
+        // =================== HOME ===================
+        function renderHome() {
+            const container = document.getElementById('unitsContainer');
+            container.innerHTML = CURRICULUM.map(unit => `
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3 pb-2 border-b border-slate-200 dark:border-slate-800">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br ${unit.accent} text-white flex items-center justify-center shadow-sm">
+                            <i class="fa-solid ${unit.icon}"></i>
+                        </div>
+                        <h2 class="text-lg sm:text-xl font-black text-slate-900 dark:text-white">${unit.title}</h2>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                        ${unit.lessons.map(lesson => lesson.active ? `
+                            <button onclick="startLesson('${unit.id}', '${lesson.id}')" class="text-right bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 p-5 shadow-sm hover:shadow-md card-hover flex flex-col justify-between gap-4">
+                                <div>
+                                    <div class="flex items-start justify-between gap-2 mb-3">
+                                        <div class="w-11 h-11 rounded-xl ${lesson.iconBg} flex items-center justify-center text-lg">
+                                            <i class="fa-solid ${lesson.icon}"></i>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-full ${lesson.badgeColor} border text-[11px] font-bold">
+                                            ${lesson.questions.length} سؤالاً - متاح
+                                        </span>
+                                    </div>
+                                    <h3 class="text-base font-extrabold text-slate-900 dark:text-white">${lesson.title}</h3>
+                                </div>
+                                <div class="flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400 pt-2 border-t border-slate-100 dark:border-slate-800">
+                                    <span>ابدأ المراجعة</span>
+                                    <i class="fa-solid fa-arrow-left"></i>
+                                </div>
+                            </button>
+                        ` : `
+                            <div class="bg-slate-50/80 dark:bg-slate-900/50 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 p-5 flex flex-col justify-between gap-4">
+                                <div>
+                                    <div class="flex items-start justify-between gap-2 mb-3">
+                                        <div class="w-11 h-11 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-400 flex items-center justify-center text-lg">
+                                            <i class="fa-solid ${lesson.icon}"></i>
+                                        </div>
+                                        <span class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800 text-[11px] font-bold">
+                                            قريباً
+                                        </span>
+                                    </div>
+                                    <h3 class="text-base font-extrabold text-slate-600 dark:text-slate-400">${lesson.title}</h3>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // =================== QUIZ ENGINE ===================
+        function startLesson(unitId, lessonId) {
+            currentUnit = CURRICULUM.find(u => u.id === unitId);
+            currentLesson = currentUnit.lessons.find(l => l.id === lessonId);
+            activeIndices = currentLesson.questions.map((_, i) => i);
+            currentPos = 0;
+            answers = {};
+            viewMode = 'single';
+
+            document.getElementById('quizUnitName').textContent = currentUnit.title;
+            document.getElementById('quizLessonName').textContent = currentLesson.title;
+            document.getElementById('mistakesBanner').classList.add('hidden');
+
+            updateModeButtons();
+            renderQuiz();
+            showView('quizView');
+        }
+
+        function retryFullLesson() {
+            activeIndices = currentLesson.questions.map((_, i) => i);
+            currentPos = 0;
+            answers = {};
+            document.getElementById('mistakesBanner').classList.add('hidden');
+            renderQuiz();
+            showView('quizView');
+        }
+
+        function reviewMistakesOnly() {
+            const wrongIndices = currentLesson.questions
+                .map((q, i) => (answers[i] !== q.correct ? i : -1))
+                .filter(i => i !== -1);
+            if (!wrongIndices.length) return;
+            activeIndices = wrongIndices;
+            currentPos = 0;
+            wrongIndices.forEach(i => delete answers[i]);
+            document.getElementById('mistakesBanner').classList.remove('hidden');
+            renderQuiz();
+            showView('quizView');
+        }
+
+        function setViewMode(mode) {
+            viewMode = mode;
+            updateModeButtons();
+            renderQuiz();
+        }
+
+        function updateModeButtons() {
+            const singleBtn = document.getElementById('modeSingleBtn');
+            const listBtn = document.getElementById('modeListBtn');
+            const activeCls = 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-sm';
+            const inactiveCls = 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white';
+            singleBtn.className = `px-3 py-1.5 rounded-lg text-xs font-bold transition ${viewMode === 'single' ? activeCls : inactiveCls}`;
+            listBtn.className = `px-3 py-1.5 rounded-lg text-xs font-bold transition ${viewMode === 'list' ? activeCls : inactiveCls}`;
+        }
+
+        function renderQuiz() {
+            updateStatsBar();
+            document.getElementById('singleModeContainer').classList.toggle('hidden', viewMode !== 'single');
+            document.getElementById('listModeContainer').classList.toggle('hidden', viewMode !== 'list');
+
+            if (viewMode === 'single') {
+                renderSingleQuestion();
+                renderNavigatorGrid();
+            } else {
+                renderListMode();
+            }
+        }
+
+        function updateStatsBar() {
+            const total = activeIndices.length;
+            let correct = 0;
+            let wrong = 0;
+            activeIndices.forEach(qIdx => {
+                if (answers[qIdx] !== undefined) {
+                    if (answers[qIdx] === currentLesson.questions[qIdx].correct) correct++;
+                    else wrong++;
+                }
+            });
+            const answered = correct + wrong;
+            const pct = total ? Math.round((answered / total) * 100) : 0;
+
+            document.getElementById('quizProgressLabel').textContent = viewMode === 'single'
+                ? `السؤال ${currentPos + 1} من ${total}`
+                : `تم حل ${answered} من ${total}`;
+            document.getElementById('liveCorrectCount').textContent = correct;
+            document.getElementById('liveWrongCount').textContent = wrong;
+            document.getElementById('quizProgressBar').style.width = `${pct}%`;
+        }
+
+        function selectOption(qIdx, optIdx) {
+            answers[qIdx] = optIdx;
+            renderQuiz();
+        }
+
+        function buildOptionsHTML(q, qIdx, selected) {
+            const isAnswered = selected !== undefined;
+            return q.options.map((opt, idx) => {
+                let cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100 hover:border-indigo-400 dark:hover:border-indigo-500';
+                let badge = 'bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300';
+                let icon = '';
+
+                if (isAnswered) {
+                    if (idx === q.correct) {
+                        cls = 'bg-emerald-50 dark:bg-emerald-950/50 border-emerald-500 text-emerald-950 dark:text-emerald-200 font-bold';
+                        badge = 'bg-emerald-600 text-white';
+                        icon = '<i class="fa-solid fa-circle-check text-emerald-600 dark:text-emerald-400 mr-auto text-lg"></i>';
+                    } else if (idx === selected) {
+                        cls = 'bg-rose-50 dark:bg-rose-950/50 border-rose-500 text-rose-950 dark:text-rose-200 font-bold';
+                        badge = 'bg-rose-600 text-white';
+                        icon = '<i class="fa-solid fa-circle-xmark text-rose-600 dark:text-rose-400 mr-auto text-lg"></i>';
+                    } else {
+                        cls = 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-400 dark:text-slate-500 opacity-75';
+                    }
+                }
+
+                return `
+                    <button onclick="selectOption(${qIdx}, ${idx})" class="w-full text-right p-4 rounded-2xl border-2 transition flex items-center gap-3 text-sm sm:text-base ${cls}">
+                        <span class="w-8 h-8 rounded-xl text-xs font-extrabold flex items-center justify-center shrink-0 ${badge}">${LETTERS[idx]}</span>
+                        <span class="leading-snug">${formatText(opt)}</span>
+                        ${icon}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function renderSingleQuestion() {
+            const qIdx = activeIndices[currentPos];
+            const q = currentLesson.questions[qIdx];
+            const selected = answers[qIdx];
+            const isAnswered = selected !== undefined;
+
+            document.getElementById('qNumberBadge').textContent = `سؤال ${qIdx + 1}`;
+            const status = document.getElementById('qStatusBadge');
+            if (!isAnswered) {
+                status.className = 'text-xs font-bold text-slate-400';
+                status.textContent = 'اختر إجابة';
+            } else if (selected === q.correct) {
+                status.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
+                status.textContent = 'إجابة صحيحة ✓';
+            } else {
+                status.className = 'text-xs font-bold text-rose-600 dark:text-rose-400';
+                status.textContent = 'إجابة خاطئة ✗';
+            }
+
+            document.getElementById('questionText').innerHTML = formatText(q.text);
+            document.getElementById('optionsContainer').innerHTML = buildOptionsHTML(q, qIdx, selected);
+
+            document.getElementById('btnPrevQ').disabled = currentPos === 0;
+            const isLast = currentPos === activeIndices.length - 1;
+            document.getElementById('btnNextQ').classList.toggle('hidden', isLast);
+            document.getElementById('btnFinishBottom').classList.toggle('hidden', !isLast);
+        }
+
+        function navigateQuestion(delta) {
+            const next = currentPos + delta;
+            if (next >= 0 && next < activeIndices.length) {
+                currentPos = next;
+                renderQuiz();
+            }
+        }
+
+        function jumpToPos(pos) {
+            currentPos = pos;
+            renderQuiz();
+        }
+
+        function renderNavigatorGrid() {
+            const grid = document.getElementById('questionNavigatorGrid');
+            grid.innerHTML = activeIndices.map((qIdx, pos) => {
+                const ans = answers[qIdx];
+                let cls = 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
+                if (pos === currentPos) {
+                    cls = 'bg-indigo-600 text-white border-indigo-600 shadow-sm';
+                } else if (ans !== undefined) {
+                    cls = ans === currentLesson.questions[qIdx].correct
+                        ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800'
+                        : 'bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-800';
+                }
+                return `<button onclick="jumpToPos(${pos})" class="h-9 rounded-xl border text-xs font-extrabold transition hover:scale-105 ${cls}">${qIdx + 1}</button>`;
+            }).join('');
+        }
+
+        function renderListMode() {
+            const container = document.getElementById('listModeContainer');
+            container.innerHTML = activeIndices.map(qIdx => {
+                const q = currentLesson.questions[qIdx];
+                const selected = answers[qIdx];
+                return `
+                    <article class="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 shadow-sm space-y-4">
+                        <div class="flex items-start gap-3">
+                            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-xs font-extrabold shrink-0">${qIdx + 1}</span>
+                            <h3 class="text-base font-extrabold text-slate-900 dark:text-white leading-relaxed">${formatText(q.text)}</h3>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            ${buildOptionsHTML(q, qIdx, selected)}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        function finishQuiz() {
+            const total = currentLesson.questions.length;
+            let correct = 0;
+            currentLesson.questions.forEach((q, i) => {
+                if (answers[i] === q.correct) correct++;
+            });
+            const wrong = total - correct;
+            const pct = total ? Math.round((correct / total) * 100) : 0;
+
+            document.getElementById('resultLessonSubtitle').textContent = `${currentUnit.title} • ${currentLesson.title}`;
+            document.getElementById('resultScoreText').textContent = `${correct} / ${total}`;
+            document.getElementById('resultPercentText').textContent = `${pct}%`;
+            document.getElementById('resultWrongText').textContent = wrong;
+
+            const headline = document.getElementById('resultHeadline');
+            const iconWrap = document.getElementById('resultIconWrap');
+            const icon = document.getElementById('resultIcon');
+            if (pct >= 85) {
+                headline.textContent = 'أداء ممتاز!';
+                iconWrap.className = 'w-20 h-20 mx-auto rounded-2xl bg-emerald-50 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center text-4xl';
+                icon.className = 'fa-solid fa-trophy';
+            } else if (pct >= 60) {
+                headline.textContent = 'أداء جيد جداً!';
+                iconWrap.className = 'w-20 h-20 mx-auto rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center text-4xl';
+                icon.className = 'fa-solid fa-award';
+            } else {
+                headline.textContent = 'استمر في المراجعة!';
+                iconWrap.className = 'w-20 h-20 mx-auto rounded-2xl bg-amber-50 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center text-4xl';
+                icon.className = 'fa-solid fa-book-open';
+            }
+
+            document.getElementById('btnReviewMistakes').classList.toggle('hidden', wrong === 0);
+            showView('resultView');
+        }
+
+        // =================== INIT ===================
+        initTheme();
+        renderHome();
+
+        // =================== ADMIN PANEL & FULL CRUD (BASE + CLOUD QUESTIONS) ===================
+        const ADMIN_PASSWORD = 'ayman2026';
+        let cloudQuestions = [];   // Newly added questions
+        let cloudOverrides = {};   // Map of baseKey -> { text, options, correct, deleted, updatedAt }
+        let isAdminLoggedIn = false;
+        let editingTarget = null;  // { type: 'base'|'cloud', key: string, lessonId: string }
+
+        // Assign stable keys to every base question
+        CURRICULUM.forEach(u => u.lessons.forEach(l => {
+            l.baseQuestions = l.questions.map((q, idx) => ({
+                ...q,
+                _baseKey: `${l.id}_q${idx}`
+            }));
+        }));
+
+        function syncCloudQuestionsIntoCurriculum() {
+            CURRICULUM.forEach(u => u.lessons.forEach(l => {
+                const resolvedBase = [];
+                l.baseQuestions.forEach(bq => {
+                    const ov = cloudOverrides[bq._baseKey];
+                    if (ov && ov.deleted) return; // Hidden/deleted by teacher
+                    if (ov) {
+                        resolvedBase.push({
+                            text: ov.text ?? bq.text,
+                            options: ov.options ?? bq.options,
+                            correct: ov.correct ?? bq.correct,
+                            _source: 'base',
+                            _id: bq._baseKey,
+                            _edited: true
+                        });
+                    } else {
+                        resolvedBase.push({
+                            text: bq.text,
+                            options: bq.options,
+                            correct: bq.correct,
+                            _source: 'base',
+                            _id: bq._baseKey,
+                            _edited: false
+                        });
+                    }
+                });
+
+                const extras = cloudQuestions
+                    .filter(q => q.lessonId === l.id)
+                    .map(q => ({
+                        text: q.text,
+                        options: q.options,
+                        correct: q.correct,
+                        _source: 'cloud',
+                        _id: q.id
+                    }));
+
+                l.questions = resolvedBase.concat(extras);
+                l.active = l.questions.length > 0;
+            }));
+
+            if (!document.getElementById('homeView').classList.contains('hidden')) {
+                renderHome();
+            }
+            if (!document.getElementById('adminView').classList.contains('hidden')) {
+                renderAdminQuestionsList();
+            }
+        }
+
+        function openAdminLogin() {
+            if (isAdminLoggedIn) {
+                openAdminPanel();
+                return;
+            }
+            document.getElementById('adminPasswordInput').value = '';
+            document.getElementById('adminPasswordError').classList.add('hidden');
+            document.getElementById('adminLoginModal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('adminPasswordInput').focus(), 100);
+        }
+
+        function closeAdminLogin() {
+            document.getElementById('adminLoginModal').classList.add('hidden');
+        }
+
+        function verifyAdminPassword(e) {
+            e.preventDefault();
+            const val = document.getElementById('adminPasswordInput').value.trim();
+            if (val === ADMIN_PASSWORD) {
+                isAdminLoggedIn = true;
+                closeAdminLogin();
+                openAdminPanel();
+            } else {
+                document.getElementById('adminPasswordError').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            cancelEditQuestion();
+            goHome();
+        }
+
+        function openAdminPanel() {
+            const unitSel = document.getElementById('adminUnitSelect');
+            unitSel.innerHTML = CURRICULUM.map(u => `<option value="${u.id}">${u.title}</option>`).join('');
+            populateAdminLessons();
+            showView('adminView');
+        }
+
+        function populateAdminLessons() {
+            const unitId = document.getElementById('adminUnitSelect').value;
+            const unit = CURRICULUM.find(u => u.id === unitId);
+            const lessonSel = document.getElementById('adminLessonSelect');
+            lessonSel.innerHTML = unit.lessons.map(l => `<option value="${l.id}">${l.title}</option>`).join('');
+            cancelEditQuestion();
+            renderAdminQuestionsList();
+        }
+
+        function renderAdminQuestionsList() {
+            const lessonId = document.getElementById('adminLessonSelect').value;
+            let lessonObj = null;
+            CURRICULUM.forEach(u => u.lessons.forEach(l => { if (l.id === lessonId) lessonObj = l; }));
+            const list = lessonObj ? lessonObj.questions : [];
+
+            const badge = document.getElementById('adminAddedCountBadge');
+            const container = document.getElementById('adminQuestionsList');
+            badge.textContent = `${list.length} سؤال`;
+
+            if (list.length === 0) {
+                container.innerHTML = `<div class="text-center py-6 text-xs sm:text-sm font-semibold text-slate-400">لا توجد أسئلة حالياً في هذا الدرس.</div>`;
+                return;
+            }
+
+            container.innerHTML = list.map((q, idx) => `
+                <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 flex items-start justify-between gap-3">
+                    <div class="space-y-1.5 flex-1">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2 py-0.5 rounded-md bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300 text-[11px] font-black">${idx + 1}</span>
+                            ${q._source === 'cloud'
+                                ? `<span class="px-2 py-0.5 rounded-md bg-teal-50 dark:bg-teal-950 text-teal-700 dark:text-teal-300 text-[10px] font-bold border border-teal-200 dark:border-teal-800">مضاف</span>`
+                                : (q._edited
+                                    ? `<span class="px-2 py-0.5 rounded-md bg-amber-50 dark:bg-amber-950 text-amber-700 dark:text-amber-300 text-[10px] font-bold border border-amber-200 dark:border-amber-800">معدّل</span>`
+                                    : `<span class="px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-700 text-slate-600 dark:text-slate-300 text-[10px] font-bold">أساسي</span>`)}
+                        </div>
+                        <p class="text-sm font-extrabold text-slate-900 dark:text-white leading-relaxed">${formatText(q.text)}</p>
+                        <p class="text-xs font-bold text-emerald-600 dark:text-emerald-400">
+                            <i class="fa-solid fa-check ml-1"></i>الإجابة الصحيحة (${LETTERS[q.correct]}): ${formatText(q.options[q.correct])}
+                        </p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <button onclick="startEditQuestion('${lessonId}', '${q._source}', '${q._id}')" class="w-9 h-9 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-900 text-indigo-600 dark:text-indigo-400 flex items-center justify-center transition" title="تعديل السؤال">
+                            <i class="fa-solid fa-pen-to-square text-sm"></i>
+                        </button>
+                        <button onclick="deleteAnyQuestion('${q._source}', '${q._id}')" class="w-9 h-9 rounded-xl bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-900 text-rose-600 dark:text-rose-400 flex items-center justify-center transition" title="حذف السؤال">
+                            <i class="fa-solid fa-trash-can text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function startEditQuestion(lessonId, source, id) {
+            let lessonObj = null;
+            CURRICULUM.forEach(u => u.lessons.forEach(l => { if (l.id === lessonId) lessonObj = l; }));
+            if (!lessonObj) return;
+            const q = lessonObj.questions.find(item => item._source === source && item._id === id);
+            if (!q) return;
+
+            editingTarget = { type: source, key: id, lessonId };
+            document.getElementById('adminQText').value = q.text;
+            document.getElementById('adminOpt0').value = q.options[0] || '';
+            document.getElementById('adminOpt1').value = q.options[1] || '';
+            document.getElementById('adminOpt2').value = q.options[2] || '';
+            document.getElementById('adminOpt3').value = q.options[3] || '';
+            const radio = document.querySelector(`input[name="correctOpt"][value="${q.correct}"]`);
+            if (radio) radio.checked = true;
+
+            document.getElementById('adminFormTitle').textContent = 'تعديل السؤال المحدد';
+            document.getElementById('adminFormIcon').className = 'fa-solid fa-pen-to-square text-amber-500 text-lg';
+            document.getElementById('btnCancelEdit').classList.remove('hidden');
+            document.getElementById('btnSaveQuestion').innerHTML = '<i class="fa-solid fa-floppy-disk"></i><span>حفظ التعديل</span>';
+            document.getElementById('addQuestionForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        function cancelEditQuestion() {
+            editingTarget = null;
+            const form = document.getElementById('addQuestionForm');
+            if (form) form.reset();
+            const title = document.getElementById('adminFormTitle');
+            if (title) title.textContent = 'إضافة سؤال جديد';
+            const icon = document.getElementById('adminFormIcon');
+            if (icon) icon.className = 'fa-solid fa-circle-plus text-indigo-600 dark:text-indigo-400 text-lg';
+            const cancelBtn = document.getElementById('btnCancelEdit');
+            if (cancelBtn) cancelBtn.classList.add('hidden');
+            const saveBtn = document.getElementById('btnSaveQuestion');
+            if (saveBtn) saveBtn.innerHTML = '<i class="fa-solid fa-cloud-arrow-up"></i><span>حفظ ونشر السؤال</span>';
+        }
+
+        async function handleSaveQuestion(e) {
+            e.preventDefault();
+            const feedback = document.getElementById('adminSaveFeedback');
+            const btn = document.getElementById('btnSaveQuestion');
+            const lessonId = document.getElementById('adminLessonSelect').value;
+            const text = document.getElementById('adminQText').value.trim();
+            const options = [
+                document.getElementById('adminOpt0').value.trim(),
+                document.getElementById('adminOpt1').value.trim(),
+                document.getElementById('adminOpt2').value.trim(),
+                document.getElementById('adminOpt3').value.trim()
+            ];
+            const correct = parseInt(document.querySelector('input[name="correctOpt"]:checked').value, 10);
+
+            if (!text || options.some(o => !o)) return;
+
+            btn.disabled = true;
+            feedback.className = 'text-xs font-bold text-indigo-600 dark:text-indigo-400';
+            feedback.textContent = editingTarget ? 'جاري حفظ التعديل...' : 'جاري الحفظ والنشر...';
+
+            try {
+                if (editingTarget) {
+                    const { type, key } = editingTarget;
+                    if (type === 'base') {
+                        const overrideData = { text, options, correct, deleted: false, updatedAt: Date.now() };
+                        if (window.fbSaveOverride) {
+                            await window.fbSaveOverride(key, overrideData);
+                        } else {
+                            cloudOverrides[key] = overrideData;
+                            syncCloudQuestionsIntoCurriculum();
+                        }
+                    } else {
+                        const updateData = { lessonId, text, options, correct, updatedAt: Date.now() };
+                        if (window.fbUpdateQuestion && !String(key).startsWith('local_')) {
+                            await window.fbUpdateQuestion(key, updateData);
+                        } else {
+                            const idx = cloudQuestions.findIndex(q => q.id === key);
+                            if (idx !== -1) cloudQuestions[idx] = { ...cloudQuestions[idx], ...updateData };
+                            syncCloudQuestionsIntoCurriculum();
+                        }
+                    }
+                    feedback.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
+                    feedback.textContent = window.fbSaveOverride ? 'تم حفظ التعديل وسيظهر فوراً لجميع الطلاب!' : 'تم التعديل مؤقتاً (فعّل Firebase لمزامنة التعديل لجميع الطلاب).';
+                    cancelEditQuestion();
+                } else {
+                    const payload = { lessonId, text, options, correct, createdAt: Date.now() };
+                    if (window.fbAddQuestion) {
+                        await window.fbAddQuestion(payload);
+                        feedback.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
+                        feedback.textContent = 'تم نشر السؤال بنجاح وسيظهر فوراً لجميع الطلاب!';
+                    } else {
+                        payload.id = 'local_' + Date.now();
+                        cloudQuestions.push(payload);
+                        syncCloudQuestionsIntoCurriculum();
+                        feedback.className = 'text-xs font-bold text-amber-600 dark:text-amber-400';
+                        feedback.textContent = 'تم الحفظ مؤقتاً (أضف إعدادات الربط السحابي للنشر لكل الطلاب).';
+                    }
+                    document.getElementById('addQuestionForm').reset();
+                    document.getElementById('adminLessonSelect').value = lessonId;
+                }
+            } catch (err) {
+                console.error(err);
+                feedback.className = 'text-xs font-bold text-rose-600 dark:text-rose-400';
+                feedback.textContent = 'حدث خطأ أثناء الحفظ، تأكد من الاتصال.';
+            } finally {
+                btn.disabled = false;
+                setTimeout(() => { feedback.textContent = ''; }, 4000);
+            }
+        }
+
+        async function deleteAnyQuestion(source, id) {
+            if (!confirm('هل أنت متأكد من حذف هذا السؤال؟')) return;
+            if (editingTarget && editingTarget.type === source && editingTarget.key === id) {
+                cancelEditQuestion();
+            }
+            if (source === 'base') {
+                const overrideData = { deleted: true, updatedAt: Date.now() };
+                if (window.fbSaveOverride) {
+                    try { await window.fbSaveOverride(id, overrideData); } catch (err) { console.error(err); }
+                } else {
+                    cloudOverrides[id] = overrideData;
+                    syncCloudQuestionsIntoCurriculum();
+                }
+            } else {
+                if (window.fbDeleteQuestion && !String(id).startsWith('local_')) {
+                    try { await window.fbDeleteQuestion(id); } catch (err) { console.error(err); }
+                } else {
+                    cloudQuestions = cloudQuestions.filter(q => q.id !== id);
+                    syncCloudQuestionsIntoCurriculum();
+                }
+            }
+        }
+
+        function saveCustomFirebaseConfig() {
+            const raw = document.getElementById('firebaseConfigInput').value.trim();
+            const fb = document.getElementById('fbConfigFeedback');
+            try {
+                const parsed = JSON.parse(raw);
+                if (!parsed.apiKey || !parsed.projectId) throw new Error('Missing fields');
+                localStorage.setItem('tawjihi_fb_config', JSON.stringify(parsed));
+                fb.className = 'text-xs font-bold text-emerald-600 dark:text-emerald-400';
+                fb.textContent = 'تم الحفظ! جاري إعادة تحميل الصفحة...';
+                setTimeout(() => location.reload(), 800);
+            } catch (err) {
+                fb.className = 'text-xs font-bold text-rose-600 dark:text-rose-400';
+                fb.textContent = 'صيغة JSON غير صحيحة، يرجى التحقق.';
+            }
+        }
+    </script>
+
+    <!-- ================= FIREBASE FIRESTORE SYNC ================= -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, onSnapshot, addDoc, deleteDoc, updateDoc, setDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const DEFAULT_FIREBASE_CONFIG = null;
+
+        const statusEl = document.getElementById('cloudStatusText');
+        const setStatus = (msg, ok = true) => {
+            if (!statusEl) return;
+            statusEl.textContent = msg;
+            statusEl.className = `text-xs font-bold ${ok ? 'text-emerald-600 dark:text-emerald-400' : 'text-amber-600 dark:text-amber-400'}`;
+        };
+
+        async function initCloudSync() {
+            try {
+                let firebaseConfig = DEFAULT_FIREBASE_CONFIG;
+                if (!firebaseConfig && typeof __firebase_config !== 'undefined' && __firebase_config) {
+                    firebaseConfig = JSON.parse(__firebase_config);
+                } else if (!firebaseConfig) {
+                    const saved = localStorage.getItem('tawjihi_fb_config');
+                    if (saved) firebaseConfig = JSON.parse(saved);
+                }
+
+                if (!firebaseConfig) {
+                    setStatus('وضع محلي مؤقت (فعّل إعدادات Firebase بالأسفل للنشر لكل الطلاب على GitHub)', false);
+                    return;
+                }
+
+                const appId = typeof __app_id !== 'undefined' ? __app_id : 'tawjihi-it-platform';
+                const app = initializeApp(firebaseConfig);
+                const auth = getAuth(app);
+                const db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                if (!auth.currentUser) {
+                    setStatus('تعذر المصادقة السحابية', false);
+                    return;
+                }
+
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'questions');
+                const overridesRef = collection(db, 'artifacts', appId, 'public', 'data', 'overrides');
+
+                onSnapshot(colRef, (snapshot) => {
+                    cloudQuestions = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                    cloudQuestions.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+                    syncCloudQuestionsIntoCurriculum();
+                    setStatus('متصل مباشرة • أي إضافة أو تعديل أو حذف يظهر فوراً لجميع الطلاب', true);
+                }, (error) => {
+                    console.error('Firestore listen error:', error);
+                    setStatus('تعذر مزامنة الأسئلة السحابية', false);
+                });
+
+                onSnapshot(overridesRef, (snapshot) => {
+                    const nextOverrides = {};
+                    snapshot.docs.forEach(d => { nextOverrides[d.id] = d.data(); });
+                    cloudOverrides = nextOverrides;
+                    syncCloudQuestionsIntoCurriculum();
+                }, (error) => {
+                    console.error('Firestore overrides listen error:', error);
+                });
+
+                window.fbAddQuestion = async (payload) => {
+                    if (!auth.currentUser) throw new Error('Not authenticated');
+                    await addDoc(colRef, payload);
+                };
+
+                window.fbUpdateQuestion = async (id, payload) => {
+                    if (!auth.currentUser) throw new Error('Not authenticated');
+                    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'questions', id), payload);
+                };
+
+                window.fbDeleteQuestion = async (id) => {
+                    if (!auth.currentUser) throw new Error('Not authenticated');
+                    await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'questions', id));
+                };
+
+                window.fbSaveOverride = async (baseKey, payload) => {
+                    if (!auth.currentUser) throw new Error('Not authenticated');
+                    await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'overrides', baseKey), payload);
+                };
+            } catch (err) {
+                console.error('Firebase init error:', err);
+                setStatus('الوضع المحلي نشط', false);
+            }
+        }
+
+        initCloudSync();
+    </script>
+</body>
+</html>
